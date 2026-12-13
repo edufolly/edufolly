@@ -1,0 +1,80 @@
+name: Atualizar cards do perfil
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # todo dia, 03:00 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/profile-cards.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Para incluir repositórios privados nas estatísticas, crie um PAT
+      # (escopos: repo, read:user) no segredo STATS_TOKEN. Sem ele, usa o
+      # GITHUB_TOKEN padrão e mostra só dados públicos.
+      STATS_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+      COMMON: username=${{ github.repository_owner }}&locale=pt-br&border_radius=10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Estatísticas (claro)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: ${{ env.COMMON }}&show_icons=true&include_all_commits=true&rank_icon=github&theme=default
+          path: profile/stats-light.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Estatísticas (escuro)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: ${{ env.COMMON }}&show_icons=true&include_all_commits=true&rank_icon=github&theme=github_dark&hide_border=true
+          path: profile/stats-dark.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Linguagens (claro)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: ${{ env.COMMON }}&layout=compact&langs_count=8&hide=cmake,html,roff&theme=default
+          path: profile/top-langs-light.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Linguagens (escuro)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: ${{ env.COMMON }}&layout=compact&langs_count=8&hide=cmake,html,roff&theme=github_dark&hide_border=true
+          path: profile/top-langs-dark.svg
+          token: ${{ env.STATS_TOKEN }}
+          fail_on_error: true
+
+      - name: Cobrinha do gráfico de contribuições
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            profile/snake-light.svg
+            profile/snake-dark.svg?palette=github-dark
+
+      - name: Commit dos cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          git commit -m "Atualiza cards do perfil" || exit 0
+          git push
