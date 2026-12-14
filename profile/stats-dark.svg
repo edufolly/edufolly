@@ -9,7 +9,7 @@
         aria-labelledby="descId"
       >
         <title id="titleId">Estat&#237;sticas do GitHub de Eduardo Folly, Rank: A+</title>
-        <desc id="descId">Total de estrelas: 1052, Total de Commits  : 2454, Total de PRs: 401, Total de Issues: 66, Contribuiu para (ano passado): 4</desc>
+        <desc id="descId">Total de estrelas: 1052, Total de Commits  : 2472, Total de PRs: 403, Total de Issues: 66, Contribuiu para (ano passado): 4</desc>
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -73,7 +73,7 @@
         stroke-dashoffset: 251.32741228718345;
       }
       to {
-        stroke-dashoffset: 31.208681278385594;
+        stroke-dashoffset: 31.11604854960612;
       }
     }
   
@@ -199,7 +199,7 @@
         x="274.01"
         y="12.5"
         data-testid="prs"
-      >401</text>
+      >403</text>
     </g>
   </g><g transform="translate(0, 75)">
     <g class="stagger" style="animation-delay: 900ms" transform="translate(25, 0)">
